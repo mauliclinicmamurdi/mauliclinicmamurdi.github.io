@@ -23,9 +23,8 @@ async function start() {
       b.textContent = "Remove"; b.onclick = run(() => remove(item));
       li.append(item.replaceAll("|", " · "), b);
       if (id === "ops") {
-        const mail = document.createElement("a"), link = new URL("admin.html", location.href).href;
-        mail.className = "button secondary"; mail.textContent = "Email invite";
-        mail.href = "mailto:" + item + "?subject=" + encodeURIComponent("Mauli Clinic staff access") + "&body=" + encodeURIComponent("You have been added as an operator of the Mauli Clinic site.\n\nOpen this link in your browser and sign in with this Google account:\n" + link);
+        const mail = document.createElement("button");
+        mail.textContent = "Send invite"; mail.onclick = () => invite(item, mail);
         li.append(" ", mail);
       }
       return li;
@@ -51,6 +50,36 @@ async function start() {
     const old = ((await F.getDoc(holidays)).data()?.delays || []).filter((d) => !d.startsWith(date + "|" + slot + "|"));
     await F.setDoc(holidays, { delays:[...old, [date, slot, time].join("|")] }, { merge:true });
     await showDates(); say("Saved. Patients now see the new time.");
+  }
+  function box(ok, title, text) {
+    const b = $("box");
+    b.hidden = true; void b.offsetWidth;
+    b.className = ok ? "ok" : "bad"; $("boxTitle").textContent = title; $("boxText").textContent = text; b.hidden = false;
+  }
+  async function invite(to, button) {
+    button.disabled = true;
+    try {
+      const provider = new A.GoogleAuthProvider();
+      provider.addScope("https://www.googleapis.com/auth/gmail.send");
+      provider.setCustomParameters({ login_hint:auth.currentUser.email });
+      const result = await A.reauthenticateWithPopup(auth.currentUser, provider);
+      const token = A.GoogleAuthProvider.credentialFromResult(result).accessToken;
+      const link = new URL("admin.html", location.href).href;
+      const message = ["To: " + to, "Subject: Mauli Clinic staff access", "Content-Type: text/plain; charset=utf-8", "",
+        "You have been added as an operator of the Mauli Clinic site.", "", "Open this link and sign in with this Google account:", link].join("\r\n");
+      const response = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/messages/send", {
+        method:"POST", headers:{ Authorization:"Bearer " + token, "Content-Type":"application/json" },
+        body:JSON.stringify({ raw:btoa(message).replace(/\+/g, "-").replace(/\//g, "_") })
+      });
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
+        throw new Error(response.status + ": " + (data.error?.message || response.statusText));
+      }
+      box(true, "Email sent", "Gmail sent the invite to " + to + ". Ask them to check Spam too.");
+    } catch (e) {
+      box(false, "Email didn't go through", (e.code ? e.code + " · " : "") + e.message);
+    }
+    button.disabled = false;
   }
   let stop;
   const el = (tag, text) => Object.assign(document.createElement(tag), { textContent:text });
@@ -85,7 +114,7 @@ async function start() {
   $("google").onclick = run(() => A.signInWithPopup(auth, new A.GoogleAuthProvider()));
   $("today").onclick = run(() => close(today(), today(), ""));
   $("add").onclick = run(() => close($("date").value, $("to").value || $("date").value, $("what").value));
-  $("addOp").onclick = run(async () => { await F.setDoc(F.doc(db, "operators", full($("op").value)), { added:today() }); $("op").value = ""; await showOps(); say("Operator added. Tap Email invite next to their name."); });
+  $("addOp").onclick = run(async () => { await F.setDoc(F.doc(db, "operators", full($("op").value)), { added:today() }); $("op").value = ""; await showOps(); say("Operator added. Tap Send invite next to their name."); });
   $("late").onclick = run(late);
   $("out").onclick = run(() => A.signOut(auth));
   A.onAuthStateChanged(auth, run(async () => {
