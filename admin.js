@@ -25,33 +25,62 @@ async function start() {
     }));
   }
   async function showDates() {
-    const snap = await F.getDoc(holidays);
-    const dates = (snap.data()?.dates || []).filter((d) => d >= today()).sort();
-    list("dates", dates, async (d) => { await F.setDoc(holidays, { dates:F.arrayRemove(d) }, { merge:true }); await showDates(); });
+    const data = (await F.getDoc(holidays)).data() || {};
+    const items = [...(data.dates || []), ...(data.sessions || [])].filter((d) => d >= today()).sort();
+    list("dates", items, async (d) => { await F.setDoc(holidays, { [d.includes("|") ? "sessions" : "dates"]:F.arrayRemove(d) }, { merge:true }); await showDates(); });
   }
-  async function mark(date) {
-    if (!date || date < today()) throw new Error("Choose today or a later date.");
-    await F.setDoc(holidays, { dates:F.arrayUnion(date) }, { merge:true });
-    await showDates(); say("Saved: clinic closed on " + date);
+  async function close(from, to, slot) {
+    if (!from || from < today() || to < from) throw new Error("Choose valid dates, today or later.");
+    const items = [];
+    for (let d = new Date(from); d <= new Date(to) && items.length < 60; d.setUTCDate(d.getUTCDate() + 1)) items.push(d.toISOString().slice(0, 10) + (slot ? "|" + slot : ""));
+    await F.setDoc(holidays, { [slot ? "sessions" : "dates"]:F.arrayUnion(...items) }, { merge:true });
+    await showDates(); say("Saved. The public site is updated.");
+  }
+  let stop;
+  const el = (tag, text) => Object.assign(document.createElement(tag), { textContent:text });
+  function watch() {
+    stop?.();
+    stop = F.onSnapshot(F.collection(db, "requests"), (snap) => {
+      const rows = snap.docs.filter((d) => d.data().date >= today()).sort((p, q) => (p.data().date + p.data().slot).localeCompare(q.data().date + q.data().slot));
+      $("requests").replaceChildren(...(rows.length ? rows.map(card) : [el("li", "No upcoming requests.")]));
+      document.title = "(" + rows.filter((d) => d.data().status === "new").length + ") Mauli Clinic · Staff";
+    }, (e) => say(e.message));
+  }
+  function card(doc) {
+    const v = doc.data(), li = el("li", ""), date = el("input", ""), slot = el("select", "");
+    date.type = "date"; date.min = today(); date.value = v.date;
+    slot.append(el("option", "Morning"), el("option", "Evening")); slot.value = v.slot;
+    const act = (label, change) => { const b = el("button", label); b.onclick = run(() => F.updateDoc(doc.ref, change())); return b; };
+    const text = `Mauli Clinic: your visit request for ${v.date} (${v.slot}) is ${v.status}.`;
+    const call = el("a", "Call " + v.phone), wa = el("a", "Send status on WhatsApp");
+    call.href = "tel:" + v.phone;
+    wa.href = "https://wa.me/91" + v.phone.replace(/\D/g, "").slice(-10) + "?text=" + encodeURIComponent(text);
+    wa.target = "_blank"; wa.rel = "noopener";
+    const buttons = el("div", "");
+    buttons.append(act("Confirm", () => ({ status:"confirmed" })), act("Postpone to date above", () => ({ status:"postponed", date:date.value, slot:slot.value })), act("Cancel", () => ({ status:"cancelled" })));
+    li.append(el("strong", `${v.name} · ${v.status.toUpperCase()}`), el("span", `${v.date} · ${v.slot} · ${v.service}`), call, date, slot, buttons);
+    if (v.status !== "new") li.append(wa);
+    return li;
   }
   async function showOps() {
     const snap = await F.getDocs(F.collection(db, "operators"));
     list("ops", snap.docs.map((d) => d.id), async (id) => { await F.deleteDoc(F.doc(db, "operators", id)); await showOps(); });
   }
   $("google").onclick = run(() => A.signInWithPopup(auth, new A.GoogleAuthProvider()));
-  $("today").onclick = run(() => mark(today()));
-  $("add").onclick = run(() => mark($("date").value));
+  $("today").onclick = run(() => close(today(), today(), ""));
+  $("add").onclick = run(() => close($("date").value, $("to").value || $("date").value, $("what").value));
   $("addOp").onclick = run(async () => { await F.setDoc(F.doc(db, "operators", full($("op").value)), { added:today() }); $("op").value = ""; await showOps(); });
   $("out").onclick = run(() => A.signOut(auth));
   A.onAuthStateChanged(auth, run(async () => {
     const user = auth.currentUser;
     $("login").hidden = !!user; $("out").hidden = !user; $("panel").hidden = $("owner").hidden = true;
-    if (!user) return;
+    if (!user) { stop?.(); $("requests").replaceChildren(); return; }
     let isOwner = false;
     try { await showOps(); isOwner = true; } catch { /* not the owner */ }
     const allowed = isOwner || (await F.getDoc(F.doc(db, "operators", user.email.toLowerCase()))).exists();
     if (!allowed) { say("This account has not been added by the site owner."); return; }
     $("panel").hidden = false; $("owner").hidden = !isOwner; $("date").min = today();
     await showDates();
+    watch();
   }));
 }
