@@ -21,12 +21,20 @@ async function start() {
     $(id).replaceChildren(...items.map((item) => {
       const li = document.createElement("li"), b = document.createElement("button");
       b.textContent = "Remove"; b.onclick = run(() => remove(item));
-      li.append(item, b); return li;
+      li.append(item.replaceAll("|", " · "), b);
+      if (id === "ops") {
+        const mail = document.createElement("a"), link = new URL("admin.html", location.href).href;
+        mail.className = "button secondary"; mail.textContent = "Email invite";
+        mail.href = "mailto:" + item + "?subject=" + encodeURIComponent("Mauli Clinic staff access") + "&body=" + encodeURIComponent("You have been added as an operator of the Mauli Clinic site.\n\nOpen this link in your browser and sign in with this Google account:\n" + link);
+        li.append(" ", mail);
+      }
+      return li;
     }));
   }
   async function showDates() {
     const data = (await F.getDoc(holidays)).data() || {};
     const items = [...(data.dates || []), ...(data.sessions || [])].filter((d) => d >= today()).sort();
+    list("delays", (data.delays || []).filter((d) => d >= today()).sort(), async (d) => { await F.setDoc(holidays, { delays:F.arrayRemove(d) }, { merge:true }); await showDates(); });
     list("dates", items, async (d) => { await F.setDoc(holidays, { [d.includes("|") ? "sessions" : "dates"]:F.arrayRemove(d) }, { merge:true }); await showDates(); });
   }
   async function close(from, to, slot) {
@@ -35,6 +43,14 @@ async function start() {
     for (let d = new Date(from); d <= new Date(to) && items.length < 60; d.setUTCDate(d.getUTCDate() + 1)) items.push(d.toISOString().slice(0, 10) + (slot ? "|" + slot : ""));
     await F.setDoc(holidays, { [slot ? "sessions" : "dates"]:F.arrayUnion(...items) }, { merge:true });
     await showDates(); say("Saved. The public site is updated.");
+  }
+  async function late() {
+    const date = $("lateDate").value, slot = $("lateSlot").value, time = $("lateTime").value;
+    const [from, to] = slot === "Morning" ? ["09:00", "14:00"] : ["17:30", "21:00"];
+    if (!date || date < today() || time <= from || time >= to) throw new Error(`Choose today or later, and a time between ${from} and ${to}.`);
+    const old = ((await F.getDoc(holidays)).data()?.delays || []).filter((d) => !d.startsWith(date + "|" + slot + "|"));
+    await F.setDoc(holidays, { delays:[...old, [date, slot, time].join("|")] }, { merge:true });
+    await showDates(); say("Saved. Patients now see the new time.");
   }
   let stop;
   const el = (tag, text) => Object.assign(document.createElement(tag), { textContent:text });
@@ -69,7 +85,8 @@ async function start() {
   $("google").onclick = run(() => A.signInWithPopup(auth, new A.GoogleAuthProvider()));
   $("today").onclick = run(() => close(today(), today(), ""));
   $("add").onclick = run(() => close($("date").value, $("to").value || $("date").value, $("what").value));
-  $("addOp").onclick = run(async () => { await F.setDoc(F.doc(db, "operators", full($("op").value)), { added:today() }); $("op").value = ""; await showOps(); });
+  $("addOp").onclick = run(async () => { await F.setDoc(F.doc(db, "operators", full($("op").value)), { added:today() }); $("op").value = ""; await showOps(); say("Operator added. Tap Email invite next to their name."); });
+  $("late").onclick = run(late);
   $("out").onclick = run(() => A.signOut(auth));
   A.onAuthStateChanged(auth, run(async () => {
     const user = auth.currentUser;
@@ -79,7 +96,7 @@ async function start() {
     try { await showOps(); isOwner = true; } catch { /* not the owner */ }
     const allowed = isOwner || (await F.getDoc(F.doc(db, "operators", user.email.toLowerCase()))).exists();
     if (!allowed) { say("This account has not been added by the site owner."); return; }
-    $("panel").hidden = false; $("owner").hidden = !isOwner; $("date").min = today();
+    $("panel").hidden = false; $("owner").hidden = !isOwner; $("date").min = $("to").min = $("lateDate").min = today(); $("lateDate").value = today();
     await showDates();
     watch();
   }));
