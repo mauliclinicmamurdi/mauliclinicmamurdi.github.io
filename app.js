@@ -98,6 +98,7 @@ translations.en.emergency = "For a medical emergency, call 112 immediately.";
 translations.mr.emergency = "वैद्यकीय आपत्कालीन परिस्थितीत तातडीने ११२ वर फोन करा.";
 const STATUS = {"en": ["Open now", "Closed now", "Closed today (Sunday)", "Saturday: call before visiting", "Call to confirm holidays."], "mr": ["आता सुरू", "आता बंद", "आज बंद (रविवार)", "शनिवार: येण्यापूर्वी फोन करा", "सुट्टीसाठी फोन करून खात्री करा."], "hi": ["अभी खुला है", "अभी बंद है", "आज बंद (रविवार)", "शनिवार: आने से पहले कॉल करें", "छुट्टी के लिए कॉल करके पूछें।"]};
 Object.assign(translations.en,{"brand": "Mauli Clinic", "area": "Mamurdi · Pune", "doc": "Dr. Mrunal Phondekar", "cred": "BHMS · CGO · DMS", "mono": "MP", "addr": "Shop no.4, LITTLE EARTH, St Tukaram Nagar, Mamurdi, Pimpri-Chinchwad, Dehu Road, Maharashtra 412101", "town": "Mamurdi, Pune", "skip": "Skip to content", "showMap": "Show map", "openMap": "Open in Google Maps", "week": "Weekly hours", "wk": "Monday–Friday: both sessions", "sat": "Saturday: rarely available, call first", "sun": "Sunday: closed", "nameError": "Enter your full name.", "farError": "Choose a date within the next 60 days.", "satNote": "Saturday is rarely available. Please call to confirm.", "next": "Next session", "pageTitle": "Mauli Clinic | Mamurdi, Pune"});Object.assign(translations.mr,{"brand": "माउली क्लिनिक", "area": "मामुर्डी · पुणे", "doc": "डॉ. मृणाल फोंडेकर", "cred": "बी.एच.एम.एस. · सी.जी.ओ. · डी.एम.एस.", "mono": "मृफो", "addr": "दुकान क्र. ४, लिटल अर्थ, संत तुकाराम नगर, मामुर्डी, पिंपरी-चिंचवड, देहू रोड, महाराष्ट्र ४१२१०१", "town": "मामुर्डी, पुणे", "skip": "मुख्य मजकुराकडे जा", "showMap": "नकाशा दाखवा", "openMap": "गुगल मॅप्समध्ये उघडा", "week": "आठवड्याच्या वेळा", "wk": "सोमवार–शुक्रवार: दोन्ही वेळा", "sat": "शनिवार: क्वचितच उपलब्ध, आधी फोन करा", "sun": "रविवार: बंद", "nameError": "तुमचे पूर्ण नाव लिहा.", "farError": "पुढील ६० दिवसांतील तारीख निवडा.", "satNote": "शनिवारी क्वचितच उपलब्ध. कृपया फोन करून खात्री करा.", "next": "पुढची वेळ", "pageTitle": "माउली क्लिनिक | मामुर्डी, पुणे"});Object.assign(translations.hi,{"brand": "माउली क्लिनिक", "area": "मामुर्डी · पुणे", "doc": "डॉ. मृणाल फोंडेकर", "cred": "बी.एच.एम.एस. · सी.जी.ओ. · डी.एम.एस.", "mono": "मृफो", "addr": "दुकान नं. 4, लिटल अर्थ, संत तुकाराम नगर, मामुर्डी, पिंपरी-चिंचवड़, देहू रोड, महाराष्ट्र 412101", "town": "मामुर्डी, पुणे", "skip": "मुख्य सामग्री पर जाएँ", "showMap": "नक्शा दिखाएँ", "openMap": "गूगल मैप्स में खोलें", "week": "साप्ताहिक समय", "wk": "सोमवार–शुक्रवार: दोनों समय", "sat": "शनिवार: कभी-कभार उपलब्ध, पहले कॉल करें", "sun": "रविवार: बंद", "nameError": "अपना पूरा नाम लिखें।", "farError": "अगले 60 दिनों की तारीख चुनें।", "satNote": "शनिवार को कभी-कभार ही उपलब्ध। कृपया कॉल करके पक्का करें।", "next": "अगला समय", "pageTitle": "माउली क्लिनिक | मामुर्डी, पुणे"});
+["en","mr","hi"].forEach((l, i) => Object.assign(translations[l], Object.fromEntries(Object.entries({"e1": ["A consultation to understand your symptoms and discuss next steps.", "तुमची लक्षणे समजून घेऊन पुढील पावलांवर चर्चा.", "आपके लक्षण समझकर आगे के कदमों पर बात।"], "e2": ["Time to discuss healthy routines and preventive steps.", "आरोग्यदायी सवयी आणि प्रतिबंधाबद्दल चर्चा.", "सेहतमंद आदतों और बचाव पर बातचीत।"], "e3": ["Call ahead to check available tests and any preparation.", "उपलब्ध तपासण्या आणि तयारीसाठी आधी फोन करा.", "उपलब्ध जाँच और तैयारी के लिए पहले कॉल करें।"], "e4": ["Call to confirm availability and instructions before visiting.", "येण्यापूर्वी उपलब्धता आणि सूचना फोनवर विचारा.", "आने से पहले उपलब्धता और निर्देश फ़ोन पर पूछें।"], "e5": ["The doctor can review reports and explain follow-up.", "डॉक्टर अहवाल पाहून पुढील पाठपुरावा समजावतात.", "डॉक्टर रिपोर्ट देखकर आगे का फ़ॉलो-अप समझाते हैं।"], "e6": ["Follow-up visits can help track progress.", "पाठपुरावा भेटींमुळे प्रगती पाहता येते.", "फ़ॉलो-अप विज़िट से सुधार पर नज़र रखी जा सकती है।"], "e7": ["Ask which doctors are visiting and when.", "कोणते डॉक्टर कधी येतात ते विचारा.", "पूछें कि कौन से डॉक्टर कब आते हैं।"], "e8": ["Call to ask about availability and arrange a visit.", "उपलब्धता विचारून भेट ठरवण्यासाठी फोन करा.", "उपलब्धता पूछकर विज़िट तय करने के लिए कॉल करें।"], "expect": ["What to expect", "काय अपेक्षा ठेवावी", "क्या उम्मीद करें"], "startNote": ["This session has already started. Call the clinic or walk in.", "ही वेळ सुरू झाली आहे. फोन करा किंवा थेट या.", "यह समय शुरू हो चुका है। कॉल करें या सीधे आएँ।"], "phoneError": ["Enter a 10-digit Indian mobile number, for example 98765 43210.", "१० अंकी भारतीय मोबाइल क्रमांक लिहा, उदा. 98765 43210.", "10 अंकों का भारतीय मोबाइल नंबर लिखें, जैसे 98765 43210।"]}).map(([k, v]) => [k, v[i]]))));
 let language = "en";
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
@@ -248,8 +249,7 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
   if (!form.reportValidity()) return;
   const values = Object.fromEntries(new FormData(form));
-  const digits = values.phone.replace(/[^0-9]/g, "");
-  if (!/^\+?[0-9 ()-]+$/.test(values.phone) || digits.length < 7 || digits.length > 15) {
+  if (!/^(\+91|91|0)?[6-9][0-9]{9}$/.test(values.phone.replace(/[ ()-]/g, ""))) {
     error.textContent = tr("phoneError");
     form.elements.phone.focus();
     return;
@@ -335,10 +335,13 @@ window.addEventListener("scroll", () => { $(".to-top").hidden = window.scrollY <
     s.className = "ripple"; s.style.left = e.clientX - r.left + "px"; s.style.top = e.clientY - r.top + "px";
     b.append(s); setTimeout(() => s.remove(), 600);
   });
-  document.querySelector("#show-map")?.addEventListener("click", (e) => {
-    const f = document.createElement("iframe");
-    f.title = "Mauli Clinic location map"; f.src = "https://www.google.com/maps?q=18.6667956%2C73.7190995&output=embed&hl=" + select.value;
-    f.referrerPolicy = "no-referrer-when-downgrade";
-    e.target.closest(".visit-art").replaceChildren(f);
-  });
 })();
+
+form.addEventListener("input", () => {
+  const { date, slot } = form.elements, note = $("#day-note");
+  const time = new Date().toLocaleTimeString("en-GB", { timeZone:"Asia/Kolkata", hour:"2-digit", minute:"2-digit" });
+  const started = date.value === clinicToday() && slot.value && time >= (slot.value === "Morning" ? "10:00" : "18:30") && time < (slot.value === "Morning" ? "13:30" : "21:30");
+  const saturday = date.value && new Date(date.value).getUTCDay() === 6;
+  note.textContent = saturday ? tr("satNote") : started ? tr("startNote") : "";
+});
+booking.addEventListener("close", () => { $("#day-note").textContent = ""; });
