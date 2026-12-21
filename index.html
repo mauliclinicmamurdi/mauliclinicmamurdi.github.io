@@ -10,12 +10,12 @@
   
   
   
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; frame-src https://www.google.com; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://firestore.googleapis.com; img-src 'self' data:; frame-src https://www.google.com; object-src 'none'; base-uri 'self'">
 <link rel="canonical" href="https://mauliclinicmamurdi.github.io/"><link rel="icon" href="mark.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:title" content="Mauli Clinic | Mamurdi, Pune"><meta property="og:description" content="Family clinic in Mamurdi: services, hours and visit requests."><meta property="og:image" content="https://mauliclinicmamurdi.github.io/share.png">
 <meta property="og:url" content="https://mauliclinicmamurdi.github.io/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalClinic", "name": "Mauli Clinic", "telephone": "+919820829796", "url": "https://mauliclinicmamurdi.github.io/", "address": {"@type": "PostalAddress", "streetAddress": "Shop no.4, LITTLE EARTH, St Tukaram Nagar, Mamurdi", "addressLocality": "Pimpri-Chinchwad", "addressRegion": "Maharashtra", "postalCode": "412101", "addressCountry": "IN"}, "geo": {"@type": "GeoCoordinates", "latitude": 18.6667956, "longitude": 73.7190995}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "10:00", "closes": "13:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "18:30", "closes": "21:30"}]}</script>
-<link rel="stylesheet" href="style.css?v=5"><script src="app.js?v=5" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalClinic", "name": "Mauli Clinic", "telephone": "+919820829796", "url": "https://mauliclinicmamurdi.github.io/", "address": {"@type": "PostalAddress", "streetAddress": "Shop no.4, LITTLE EARTH, St Tukaram Nagar, Mamurdi", "addressLocality": "Pimpri-Chinchwad", "addressRegion": "Maharashtra", "postalCode": "412101", "addressCountry": "IN"}, "geo": {"@type": "GeoCoordinates", "latitude": 18.6667956, "longitude": 73.7190995}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "14:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "17:30", "closes": "21:00"}]}</script>
+<link rel="stylesheet" href="style.css?v=7"><script src="app.js?v=7" defer></script>
 </head>
 <body>
   <a class="skip" href="#main"><span data-i18n="skip">Skip to content</span></a>
@@ -45,6 +45,7 @@
       </a>
       <nav class="nav" id="navigation" aria-label="Main navigation">
         <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#team" data-i18n="team">Our consultants</a>
         <a href="#services" data-i18n="navServices">Services</a>
         <a href="#doctor" data-i18n="navDoctor">Our doctor</a>
         <a href="#visit" data-i18n="navVisit">Visit us</a>
@@ -71,16 +72,17 @@
           </div>
           <p class="hero-note"><span class="small-dot"></span><span data-i18n="heroNote">Walk-ins welcome. Sunday closed.</span></p>
         </div>
-        <aside class="today" aria-live="polite"><h2 id="open-status"></h2><p id="open-detail"></p><p><strong><span data-i18n="morning">10:00 AM – 1:30 PM</span><br><span data-i18n="evening">6:30 PM – 9:30 PM</span></strong></p><a class="button secondary" href="tel:+919820829796">+91 98208 29796</a></aside>
+        <aside class="today" aria-live="polite"><h2 id="open-status"></h2><p id="open-detail"></p><p><strong><span data-i18n="morning">9:00 AM – 2:00 PM</span><br><span data-i18n="evening">5:30 PM – 9:00 PM</span></strong></p><a class="button secondary" href="tel:+919820829796">+91 98208 29796</a></aside>
       </div>
     </section>
     <div class="shell">
       <section class="facts" aria-label="Clinic at a glance">
-        <div class="fact"><span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg></span><div><span class="label" data-i18n="hours">VISITING HOURS</span><strong data-i18n="morning">10:00 AM – 1:30 PM</strong><small data-i18n="evening">6:30 PM – 9:30 PM</small></div></div>
-        <div class="fact"><span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-person"/></svg></span><div><span class="label" data-i18n="doctorLabel">MAIN DOCTOR</span><strong><span data-i18n="doc">Dr. Mrunal Phondekar</span></strong><small><span data-i18n="cred">BHMS · CGO · DMS</span></small></div></div>
+        <div class="fact"><span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg></span><div><span class="label" data-i18n="hours">VISITING HOURS</span><strong data-i18n="morning">9:00 AM – 2:00 PM</strong><small data-i18n="evening">5:30 PM – 9:00 PM</small></div></div>
+        <div class="fact"><span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-person"/></svg></span><div><span class="label" data-i18n="doctorLabel">MAIN DOCTOR</span><strong><span data-i18n="doc">Dr. Mrunal Phondekar</span></strong><small><span data-i18n="cred">BHMS · CGO · PGDHM · PGDMLS</span></small></div></div>
         <a class="fact" href="#visit"><span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg></span><div><span class="label" data-i18n="locationLabel">LOCATION</span><strong><span data-i18n="town">Mamurdi, Pune</span></strong><small data-i18n="directionsLink">View location details →</small></div></a>
       </section>
       <section class="section" id="about"><div class="section-heading"><h2 data-i18n="aboutT">Care that starts by listening</h2><p data-i18n="aboutL">Mauli Clinic is here for families in LITTLE EARTH, St Tukaram Nagar, Mamurdi, Dehu Road and nearby Pune communities.</p></div><div class="info-grid"><div class="info"><h3 data-i18n="v1">Compassion comes first</h3><p data-i18n="v1d">We take time to hear what is concerning you and explain the next steps in clear, everyday language.</p></div><div class="info"><h3 data-i18n="v2">Care with clarity</h3><p data-i18n="v2d">Each visit focuses on understanding your concern and discussing a practical care plan together.</p></div><div class="info"><h3 data-i18n="v3">Part of the community</h3><p data-i18n="v3d">We are here for individuals and families in Mamurdi and nearby areas.</p></div></div></section>
+      <section class="section" id="team"><div class="section-heading"><h2 data-i18n="team">Our consultants</h2><p data-i18n="lab">Blood test lab, X-ray and ECG facilities available. Call before visiting an on-call doctor.</p></div><div class="info-grid"><div class="info"><h3 data-i18n="n0">Dr. Mrunal Phondekar</h3><p data-i18n="r0">General physician</p><p><strong data-i18n="t0">Daily · 9 AM–1 PM, 5:30–9 PM</strong></p></div><div class="info"><h3 data-i18n="n1">Dr. Amit Mehtre</h3><p data-i18n="r1">Paediatrician</p><p><strong data-i18n="t1">Mon–Sat · 1–2 PM</strong></p></div><div class="info"><h3 data-i18n="n2">Dr. Deepa Gupta</h3><p data-i18n="r2">Homeopath</p><p><strong data-i18n="t2">Mon–Sat · 11 AM–2 PM, 6–8 PM</strong></p></div><div class="info"><h3 data-i18n="n3">Dr. Pranav Samruthwar</h3><p data-i18n="r3">Orthopaedic surgeon</p><p><strong data-i18n="t3">Daily · on call</strong></p></div><div class="info"><h3 data-i18n="n4">Dr. Nikhil Kale</h3><p data-i18n="r4">Physiotherapist</p><p><strong data-i18n="t4">Mon–Sat · on call</strong></p></div><div class="info"><h3 data-i18n="n5">Dr. Manish Shrivastav</h3><p data-i18n="r5">General surgeon</p><p><strong data-i18n="t5">Daily · on call, evenings only</strong></p></div><div class="info"><h3 data-i18n="n6">Dr. Alok Gupta</h3><p data-i18n="r6">Naturopathy and healing therapist</p><p><strong data-i18n="t6">Mon–Sat · 11 AM–2 PM, 6–8 PM</strong></p></div><div class="info"><h3 data-i18n="n7">Dr. Mansi Patil</h3><p data-i18n="r7">Dietician and lifestyle consultant</p><p><strong data-i18n="t7">Daily · on call, evenings</strong></p></div><div class="info"><h3 data-i18n="n8">Dr. Nandini Mehtre</h3><p data-i18n="r8">Ayurvedic infertility consultant</p><p><strong data-i18n="t8">Daily · on call</strong></p></div></div></section>
       <section class="section services" id="services">
         <div class="section-heading">
           <div><p class="eyebrow"><span class="line"></span><span data-i18n="servicesEyebrow">OUR SERVICES</span></p><h2 data-i18n="servicesTitle">How we can help</h2></div>
@@ -107,7 +109,7 @@
     <section class="doctor-section" id="doctor">
       <div class="shell doctor-grid">
         <div class="doctor-art" aria-hidden="true"><div class="doctor-monogram"><span data-i18n="mono">MP</span></div><span class="doctor-art-label"><span data-i18n="brand">MAULI CLINIC</span></span></div>
-        <div class="doctor-copy"><p class="eyebrow"><span class="line"></span><span data-i18n="doctorEyebrow">MEET THE DOCTOR</span></p><h2><span data-i18n="doc">Dr. Mrunal Phondekar</span></h2><p class="credentials"><span data-i18n="cred">BHMS · CGO · DMS</span></p><p data-i18n="doctorDesc">The main doctor at Mauli Clinic. For consultation availability or questions about services, contact the clinic before your visit.</p><button class="button secondary" type="button" data-book><span data-i18n="book">Request visit</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button></div>
+        <div class="doctor-copy"><p class="eyebrow"><span class="line"></span><span data-i18n="doctorEyebrow">MEET THE DOCTOR</span></p><h2><span data-i18n="doc">Dr. Mrunal Phondekar</span></h2><p class="credentials"><span data-i18n="cred">BHMS · CGO · PGDHM · PGDMLS</span></p><p data-i18n="doctorDesc">The main doctor at Mauli Clinic. For consultation availability or questions about services, contact the clinic before your visit.</p><button class="button secondary" type="button" data-book><span data-i18n="book">Request visit</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button></div>
       </div>
     </section>
     <div class="shell">
@@ -134,7 +136,7 @@
   </main>
   <div class="bar"><a class="button secondary" href="tel:+919820829796" data-i18n="call">Call clinic</a><a class="button secondary" href="https://wa.me/919820829796" target="_blank" rel="noopener noreferrer">WhatsApp</a><button class="button primary" type="button" data-book data-i18n="book">Request visit</button></div>
   <a class="to-top button primary" href="#main" aria-label="Back to top" hidden>↑</a>
-  <footer class="footer"><div class="shell footer-inner"><span><span data-i18n="brand"><span data-i18n="brand">Mauli Clinic</span></span> · <span data-i18n="town"><span data-i18n="town">Mamurdi, Pune</span></span> · <a href="tel:+919820829796">+91 98208 29796</a></span><button class="text-button" id="privacy" type="button" data-i18n="privacy">Privacy information</button><a href="#main" data-i18n="top">Back to top ↑</a></div></footer>
+  <footer class="footer"><div class="shell footer-inner"><span><span data-i18n="brand"><span data-i18n="brand">Mauli Clinic</span></span> · <span data-i18n="town"><span data-i18n="town">Mamurdi, Pune</span></span> · <a href="tel:+919820829796">+91 98208 29796</a></span><button class="text-button" id="privacy" type="button" data-i18n="privacy">Privacy information</button><a href="#main" data-i18n="top">Back to top ↑</a></div><p class="shell"><a href="admin.html">Staff</a></p></footer>
   <dialog id="booking" aria-labelledby="booking-title">
     <div class="dialog-head"><div><p class="eyebrow" data-i18n="bookingEyebrow">VISIT REQUEST</p><h2 id="booking-title" data-i18n="bookingTitle">Request a visit</h2></div><button class="icon-button close" type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></div>
     <p class="dialog-intro" data-i18n="bookingIntro">Review your details before opening WhatsApp. The clinic must confirm your visit.</p>

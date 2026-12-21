@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Mauli Clinic · Staff</title><link rel="stylesheet" href="style.css?v=7">
+<style>main{max-width:420px;margin:auto;padding:24px 16px;display:grid;gap:18px}section{display:grid;gap:10px}li button{margin-left:10px}</style></head>
+<body><main><h1 style="font-size:36px">Staff sign-in</h1><p id="msg" role="status"></p>
+<section id="login"><button class="button primary" id="google">Sign in with Google</button></section>
+<section id="panel" hidden><button class="button primary" id="today">Mark today as holiday</button><label>Or another date <input id="date" type="date"></label><button class="button secondary" id="add">Mark this date</button><ul id="dates"></ul></section>
+<section id="owner" hidden><h2>Operators</h2><label>Operator Gmail <input id="op" type="email"></label><button class="button secondary" id="addOp">Add operator</button><ul id="ops"></ul></section>
+<button class="button secondary" id="out" hidden>Sign out</button></main><script type="module" src="admin.js"></script></body></html>
