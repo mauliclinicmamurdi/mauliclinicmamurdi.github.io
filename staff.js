@@ -1,5 +1,6 @@
-import { config, ntfyTopic } from "./firebase-config.js?v=15";
+import { config } from "./firebase-config.js?v=15";
 const base = "https://www.gstatic.com/firebasejs/10.12.2/";
+let names = {}, blocked = false;
 const $ = (id) => document.getElementById(id);
 const say = (text) => { $("msg").textContent = text; };
 const full = (value) => {
@@ -35,7 +36,7 @@ async function start() {
     $(id).replaceChildren(...items.map((item) => {
       const li = document.createElement("li"), b = document.createElement("button");
       b.textContent = "Remove"; b.onclick = run(() => remove(item));
-      li.append(item.replaceAll("|", " · "), b);
+      li.append((names[item] ? names[item] + " · " : "") + item.replaceAll("|", " · "), b);
       if (id === "ops") {
         const mail = document.createElement("button");
         mail.textContent = "Send invite"; mail.onclick = () => invite(item, mail);
@@ -114,11 +115,6 @@ async function start() {
     const answer = await Notification.requestPermission();
     say(answer === "granted" ? "Alerts are on while this page is open." : "Alerts are blocked. Allow notifications in the browser's site settings.");
   });
-  {
-    const box2 = $("ntfy"), link = document.createElement("a");
-    link.href = "https://ntfy.sh/" + ntfyTopic; link.target = "_blank"; link.rel = "noopener"; link.textContent = link.href;
-    box2.append("Alerts when the site is closed: install the free ntfy app, tap + and subscribe to the topic ", Object.assign(document.createElement("strong"), { textContent:ntfyTopic }), " (server ntfy.sh). Or open: ", link);
-  }
   let stop;
   const el = (tag, text) => Object.assign(document.createElement(tag), { textContent:text });
   function watch() {
@@ -127,7 +123,7 @@ async function start() {
     stop = F.onSnapshot(F.collection(db, "requests"), (snap) => {
       if (!first) snap.docChanges().filter((c) => c.type === "added" && c.doc.data().status === "new").forEach((c) => ping(c.doc.data()));
       first = false;
-      const rows = snap.docs.filter((d) => d.data().date >= today()).sort((p, q) => (p.data().date + p.data().slot).localeCompare(q.data().date + q.data().slot));
+      const rows = snap.docs.filter((d) => d.data().date >= today() && d.data().status !== "cancelled").sort((p, q) => (p.data().date + p.data().slot).localeCompare(q.data().date + q.data().slot));
       $("requests").replaceChildren(...(rows.length ? rows.map(card) : [el("li", "No upcoming requests.")]));
       document.title = "(" + rows.filter((d) => d.data().status === "new").length + ") Mauli Clinic · Staff";
     }, (e) => say(e.message));
@@ -146,7 +142,8 @@ async function start() {
       const b = el("button", label);
       b.onclick = run(async () => {
         const next = change(), tab = window.open("", "_blank");
-        try { await F.updateDoc(doc.ref, next); } catch (e) { tab?.close(); throw e; }
+        if (next.status === "cancelled") { li.classList.add("gone"); await new Promise((r) => setTimeout(r, 350)); }
+        try { await F.updateDoc(doc.ref, next); } catch (e) { tab?.close(); li.classList.remove("gone"); throw e; }
         const url = "https://wa.me/91" + v.phone.replace(/\D/g, "").slice(-10) + "?text=" + encodeURIComponent("Mauli Clinic: " + wording[next.status]());
         if (tab) { tab.location = url; say("Saved. WhatsApp opened: tap Send to notify the patient."); }
         else say("Saved. Allow pop-ups, then use Send status on WhatsApp.");
@@ -167,23 +164,25 @@ async function start() {
   }
   async function showOps() {
     const snap = await F.getDocs(F.collection(db, "operators"));
+    names = Object.fromEntries(snap.docs.map((d) => [d.id, d.data?.().name || ""]));
     list("ops", snap.docs.map((d) => d.id), async (id) => { await F.deleteDoc(F.doc(db, "operators", id)); await showOps(); });
   }
-  $("google").onclick = run(() => A.signInWithPopup(auth, new A.GoogleAuthProvider()));
+  $("google").onclick = run(() => { blocked = false; $("denied").hidden = true; return A.signInWithPopup(auth, new A.GoogleAuthProvider()); });
   $("today").onclick = run(() => close(today(), today(), ""));
   $("add").onclick = run(() => close($("date").value, $("to").value || $("date").value, $("what").value));
-  $("addOp").onclick = run(async () => { await F.setDoc(F.doc(db, "operators", full($("op").value)), { added:today() }); $("op").value = ""; await showOps(); say("Operator added. Tap Send invite next to their name."); });
+  $("addOp").onclick = run(async () => { const name = $("opName").value.trim(); if (name.length < 2) throw new Error("Enter the operator's name."); await F.setDoc(F.doc(db, "operators", full($("op").value)), { name, added:today() }); $("op").value = $("opName").value = ""; await showOps(); say("Operator added. Tap Send invite next to their name."); });
   $("late").onclick = run(late);
   $("out").onclick = run(() => A.signOut(auth));
   A.onAuthStateChanged(auth, run(async () => {
     const user = auth.currentUser;
-    $("login").hidden = !!user; $("out").hidden = !user; $("panel").hidden = $("owner").hidden = true;
+    $("login").hidden = !!user; $("denied").hidden = !blocked || !!user; $("out").hidden = !user; $("panel").hidden = $("owner").hidden = true;
     if (!user) { stop?.(); $("requests").replaceChildren(); return; }
     let isOwner = false;
     try { await showOps(); isOwner = true; } catch { /* not the owner */ }
     const allowed = isOwner || (await F.getDoc(F.doc(db, "operators", user.email.toLowerCase()))).exists();
-    if (!allowed) { say("This account has not been added by the site owner."); return; }
-    $("panel").hidden = false; $("owner").hidden = !isOwner; $("date").min = $("to").min = $("lateDate").min = today(); $("lateDate").value = today();
+    if (!allowed) { blocked = true; $("panel").hidden = $("owner").hidden = true; await A.signOut(auth); return; }
+    blocked = false;
+    $("panel").hidden = false; $("owner").hidden = !isOwner;  $("date").min = $("to").min = $("lateDate").min = today(); $("lateDate").value = today();
     await showDates();
     watch();
   }));
