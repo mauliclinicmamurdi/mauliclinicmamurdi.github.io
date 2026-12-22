@@ -99,9 +99,12 @@ translations.mr.emergency = "वैद्यकीय आपत्काली�
 const STATUS = {"en": ["Open now", "Closed now", "Closed today (Sunday)", "Saturday: call before visiting", "Call to confirm holidays."], "mr": ["आता सुरू", "आता बंद", "आज बंद (रविवार)", "शनिवार: येण्यापूर्वी फोन करा", "सुट्टीसाठी फोन करून खात्री करा."], "hi": ["अभी खुला है", "अभी बंद है", "आज बंद (रविवार)", "शनिवार: आने से पहले कॉल करें", "छुट्टी के लिए कॉल करके पूछें।"]};
 Object.assign(translations.en,{"brand": "Mauli Clinic", "area": "Mamurdi · Pune", "doc": "Dr. Mrunal Phondekar", "cred": "BHMS · CGO · DMS", "mono": "MP", "addr": "Shop no.4, LITTLE EARTH, St Tukaram Nagar, Mamurdi, Pimpri-Chinchwad, Dehu Road, Maharashtra 412101", "town": "Mamurdi, Pune", "skip": "Skip to content", "showMap": "Show map", "openMap": "Open in Google Maps", "week": "Weekly hours", "wk": "Monday–Friday: both sessions", "sat": "Saturday: rarely available, call first", "sun": "Sunday: closed", "nameError": "Enter your full name.", "farError": "Choose a date within the next 60 days.", "satNote": "Saturday is rarely available. Please call to confirm.", "next": "Next session", "pageTitle": "Mauli Clinic | Mamurdi, Pune"});Object.assign(translations.mr,{"brand": "माउली क्लिनिक", "area": "मामुर्डी · पुणे", "doc": "डॉ. मृणाल फोंडेकर", "cred": "बी.एच.एम.एस. · सी.जी.ओ. · डी.एम.एस.", "mono": "मृफो", "addr": "दुकान क्र. ४, लिटल अर्थ, संत तुकाराम नगर, मामुर्डी, पिंपरी-चिंचवड, देहू रोड, महाराष्ट्र ४१२१०१", "town": "मामुर्डी, पुणे", "skip": "मुख्य मजकुराकडे जा", "showMap": "नकाशा दाखवा", "openMap": "गुगल मॅप्समध्ये उघडा", "week": "आठवड्याच्या वेळा", "wk": "सोमवार–शुक्रवार: दोन्ही वेळा", "sat": "शनिवार: क्वचितच उपलब्ध, आधी फोन करा", "sun": "रविवार: बंद", "nameError": "तुमचे पूर्ण नाव लिहा.", "farError": "पुढील ६० दिवसांतील तारीख निवडा.", "satNote": "शनिवारी क्वचितच उपलब्ध. कृपया फोन करून खात्री करा.", "next": "पुढची वेळ", "pageTitle": "माउली क्लिनिक | मामुर्डी, पुणे"});Object.assign(translations.hi,{"brand": "माउली क्लिनिक", "area": "मामुर्डी · पुणे", "doc": "डॉ. मृणाल फोंडेकर", "cred": "बी.एच.एम.एस. · सी.जी.ओ. · डी.एम.एस.", "mono": "मृफो", "addr": "दुकान नं. 4, लिटल अर्थ, संत तुकाराम नगर, मामुर्डी, पिंपरी-चिंचवड़, देहू रोड, महाराष्ट्र 412101", "town": "मामुर्डी, पुणे", "skip": "मुख्य सामग्री पर जाएँ", "showMap": "नक्शा दिखाएँ", "openMap": "गूगल मैप्स में खोलें", "week": "साप्ताहिक समय", "wk": "सोमवार–शुक्रवार: दोनों समय", "sat": "शनिवार: कभी-कभार उपलब्ध, पहले कॉल करें", "sun": "रविवार: बंद", "nameError": "अपना पूरा नाम लिखें।", "farError": "अगले 60 दिनों की तारीख चुनें।", "satNote": "शनिवार को कभी-कभार ही उपलब्ध। कृपया कॉल करके पक्का करें।", "next": "अगला समय", "pageTitle": "माउली क्लिनिक | मामुर्डी, पुणे"});
 ["en","mr","hi"].forEach((l, i) => Object.assign(translations[l], Object.fromEntries(Object.entries({"e1": ["A consultation to understand your symptoms and discuss next steps.", "तुमची लक्षणे समजून घेऊन पुढील पावलांवर चर्चा.", "आपके लक्षण समझकर आगे के कदमों पर बात।"], "e2": ["Time to discuss healthy routines and preventive steps.", "आरोग्यदायी सवयी आणि प्रतिबंधाबद्दल चर्चा.", "सेहतमंद आदतों और बचाव पर बातचीत।"], "e3": ["Call ahead to check available tests and any preparation.", "उपलब्ध तपासण्या आणि तयारीसाठी आधी फोन करा.", "उपलब्ध जाँच और तैयारी के लिए पहले कॉल करें।"], "e4": ["Call to confirm availability and instructions before visiting.", "येण्यापूर्वी उपलब्धता आणि सूचना फोनवर विचारा.", "आने से पहले उपलब्धता और निर्देश फ़ोन पर पूछें।"], "e5": ["The doctor can review reports and explain follow-up.", "डॉक्टर अहवाल पाहून पुढील पाठपुरावा समजावतात.", "डॉक्टर रिपोर्ट देखकर आगे का फ़ॉलो-अप समझाते हैं।"], "e6": ["Follow-up visits can help track progress.", "पाठपुरावा भेटींमुळे प्रगती पाहता येते.", "फ़ॉलो-अप विज़िट से सुधार पर नज़र रखी जा सकती है।"], "e7": ["Ask which doctors are visiting and when.", "कोणते डॉक्टर कधी येतात ते विचारा.", "पूछें कि कौन से डॉक्टर कब आते हैं।"], "e8": ["Call to ask about availability and arrange a visit.", "उपलब्धता विचारून भेट ठरवण्यासाठी फोन करा.", "उपलब्धता पूछकर विज़िट तय करने के लिए कॉल करें।"], "expect": ["What to expect", "काय अपेक्षा ठेवावी", "क्या उम्मीद करें"], "startNote": ["This session has already started. Call the clinic or walk in.", "ही वेळ सुरू झाली आहे. फोन करा किंवा थेट या.", "यह समय शुरू हो चुका है। कॉल करें या सीधे आएँ।"], "phoneError": ["Enter a 10-digit Indian mobile number, for example 98765 43210.", "१० अंकी भारतीय मोबाइल क्रमांक लिहा, उदा. 98765 43210.", "10 अंकों का भारतीय मोबाइल नंबर लिखें, जैसे 98765 43210।"]}).map(([k, v]) => [k, v[i]]))));
-["en","mr","hi"].forEach((l, i) => Object.assign(translations[l], Object.fromEntries(Object.entries({"team": ["Our consultants", "आमचे तज्ज्ञ डॉक्टर", "हमारे डॉक्टर"], "lab": ["Blood test lab, X-ray and ECG facilities available. Call before visiting an on-call doctor.", "रक्त तपासणी (लॅब), एक्स-रे आणि ई.सी.जी. सुविधा उपलब्ध. ऑन-कॉल डॉक्टरसाठी आधी फोन करा.", "खून की जाँच (लैब), एक्स-रे और ई.सी.जी. उपलब्ध। ऑन-कॉल डॉक्टर के लिए पहले कॉल करें।"], "cred": ["BHMS · CGO · PGDHM · PGDMLS", "बी.एच.एम.एस. · सी.जी.ओ. · पी.जी.डी.एच.एम. · पी.जी.डी.एम.एल.एस.", "बी.एच.एम.एस. · सी.जी.ओ. · पी.जी.डी.एच.एम. · पी.जी.डी.एम.एल.एस."], "morning": ["9:00 AM – 2:00 PM", "सकाळी ९:०० – दुपारी २:००", "सुबह 9:00 – दोपहर 2:00"], "evening": ["5:30 PM – 9:00 PM", "संध्याकाळी ५:३० – रात्री ९:००", "शाम 5:30 – रात 9:00"], "a2": ["Clinic hours are 9 AM–2 PM and 5:30–9 PM. Sunday is closed; call first for Saturday.", "क्लिनिक सकाळी ९–२ आणि संध्या. ५:३०–९. रविवारी बंद; शनिवारसाठी आधी फोन करा.", "क्लिनिक सुबह 9–2 और शाम 5:30–9। रविवार बंद; शनिवार के लिए पहले कॉल करें।"], "holidayError": ["The clinic is closed for a holiday on that date.", "त्या दिवशी सुट्टीमुळे क्लिनिक बंद आहे.", "उस दिन छुट्टी के कारण क्लिनिक बंद है।"], "closedNow": ["Closed now", "आता बंद", "अभी बंद है"], "holiday": ["Closed today (holiday)", "आज सुट्टी, क्लिनिक बंद", "आज छुट्टी, क्लिनिक बंद"], "opens": ["Opens", "उघडण्याची वेळ", "खुलने का समय"], "n0": ["Dr. Mrunal Phondekar", "डॉ. मृणाल फोंडेकर", "डॉ. मृणाल फोंडेकर"], "r0": ["General physician", "जनरल फिजिशियन", "जनरल फ़िज़िशियन"], "t0": ["Daily · 9 AM–1 PM, 5:30–9 PM", "दररोज · सकाळी ९–१, संध्या. ५:३०–९", "रोज़ · सुबह 9–1, शाम 5:30–9"], "n1": ["Dr. Amit Mehtre", "डॉ. अमित मेहत्रे", "डॉ. अमित मेहत्रे"], "r1": ["Paediatrician", "बालरोगतज्ज्ञ", "बाल रोग विशेषज्ञ"], "t1": ["Mon–Sat · 1–2 PM", "सोम–शनि · दुपारी १–२", "सोम–शनि · दोपहर 1–2"], "n2": ["Dr. Deepa Gupta", "डॉ. दीपा गुप्ता", "डॉ. दीपा गुप्ता"], "r2": ["Homeopath", "होमिओपॅथ", "होम्योपैथ"], "t2": ["Mon–Sat · 11 AM–2 PM, 6–8 PM", "सोम–शनि · ११–२, ६–८", "सोम–शनि · 11–2, 6–8"], "n3": ["Dr. Pranav Samruthwar", "डॉ. प्रणव समृतवार", "डॉ. प्रणव समृतवार"], "r3": ["Orthopaedic surgeon", "अस्थिरोग शल्यचिकित्सक", "हड्डी रोग सर्जन"], "t3": ["Daily · on call", "दररोज · बोलावल्यावर", "रोज़ · बुलाने पर"], "n4": ["Dr. Nikhil Kale", "डॉ. निखिल काळे", "डॉ. निखिल काळे"], "r4": ["Physiotherapist", "फिजिओथेरपिस्ट", "फ़िज़ियोथेरेपिस्ट"], "t4": ["Mon–Sat · on call", "सोम–शनि · बोलावल्यावर", "सोम–शनि · बुलाने पर"], "n5": ["Dr. Manish Shrivastav", "डॉ. मनीष श्रीवास्तव", "डॉ. मनीष श्रीवास्तव"], "r5": ["General surgeon", "जनरल सर्जन", "जनरल सर्जन"], "t5": ["Daily · on call, evenings only", "दररोज · संध्याकाळी, बोलावल्यावर", "रोज़ · केवल शाम, बुलाने पर"], "n6": ["Dr. Alok Gupta", "डॉ. आलोक गुप्ता", "डॉ. आलोक गुप्ता"], "r6": ["Naturopathy and healing therapist", "निसर्गोपचार व हीलिंग थेरपिस्ट", "प्राकृतिक चिकित्सा व हीलिंग थेरेपिस्ट"], "t6": ["Mon–Sat · 11 AM–2 PM, 6–8 PM", "सोम–शनि · ११–२, ६–८", "सोम–शनि · 11–2, 6–8"], "n7": ["Dr. Mansi Patil", "डॉ. मानसी पाटील", "डॉ. मानसी पाटील"], "r7": ["Dietician and lifestyle consultant", "आहार व जीवनशैली सल्लागार", "आहार व जीवनशैली सलाहकार"], "t7": ["Daily · on call, evenings", "दररोज · संध्याकाळी, बोलावल्यावर", "रोज़ · शाम को, बुलाने पर"], "n8": ["Dr. Nandini Mehtre", "डॉ. नंदिनी मेहत्रे", "डॉ. नंदिनी मेहत्रे"], "r8": ["Ayurvedic infertility consultant", "आयुर्वेदिक वंध्यत्व सल्लागार", "आयुर्वेदिक निःसंतानता सलाहकार"], "t8": ["Daily · on call", "दररोज · बोलावल्यावर", "रोज़ · बुलाने पर"]}).map(([k, v]) => [k, v[i]]))));
+["en","mr","hi"].forEach((l, i) => Object.assign(translations[l], Object.fromEntries(Object.entries({"team": ["Our consultants", "आमचे तज्ज्ञ डॉक्टर", "हमारे डॉक्टर"], "lab": ["Blood test lab, X-ray and ECG facilities available. Call before visiting an on-call doctor.", "रक्त तपासणी (लॅब), एक्स-रे आणि ई.सी.जी. सुविधा उपलब्ध. ऑन-कॉल डॉक्टरसाठी आधी फोन करा.", "खून की जाँच (लैब), एक्स-रे और ई.सी.जी. उपलब्ध। ऑन-कॉल डॉक्टर के लिए पहले कॉल करें।"], "cred": ["BHMS · CGO · PGDHM · PGDMLS", "बी.एच.एम.एस. · सी.जी.ओ. · पी.जी.डी.एच.एम. · पी.जी.डी.एम.एल.एस.", "बी.एच.एम.एस. · सी.जी.ओ. · पी.जी.डी.एच.एम. · पी.जी.डी.एम.एल.एस."], "morning": ["9:00 AM – 1:30 PM", "सकाळी ९:०० – दुपारी १:३०", "सुबह 9:00 – दोपहर 1:30"], "evening": ["5:30 PM – 9:00 PM", "संध्याकाळी ५:३० – रात्री ९:००", "शाम 5:30 – रात 9:00"], "a2": ["Clinic hours are 9 AM–1:30 PM and 5:30–9 PM. Sunday is closed; call first for Saturday.", "क्लिनिक सकाळी ९–१:३० आणि संध्या. ५:३०–९. रविवारी बंद; शनिवारसाठी आधी फोन करा.", "क्लिनिक सुबह 9–1:30 और शाम 5:30–9। रविवार बंद; शनिवार के लिए पहले कॉल करें।"], "holidayError": ["The clinic is closed for a holiday on that date.", "त्या दिवशी सुट्टीमुळे क्लिनिक बंद आहे.", "उस दिन छुट्टी के कारण क्लिनिक बंद है।"], "closedNow": ["Closed now", "आता बंद", "अभी बंद है"], "holiday": ["Closed today (holiday)", "आज सुट्टी, क्लिनिक बंद", "आज छुट्टी, क्लिनिक बंद"], "opens": ["Opens", "उघडण्याची वेळ", "खुलने का समय"], "n0": ["Dr. Mrunal Phondekar", "डॉ. मृणाल फोंडेकर", "डॉ. मृणाल फोंडेकर"], "r0": ["General physician", "जनरल फिजिशियन", "जनरल फ़िज़िशियन"], "t0": ["Daily · 9 AM–1 PM, 5:30–9 PM", "दररोज · सकाळी ९–१, संध्या. ५:३०–९", "रोज़ · सुबह 9–1, शाम 5:30–9"], "n1": ["Dr. Amit Mehtre", "डॉ. अमित मेहत्रे", "डॉ. अमित मेहत्रे"], "r1": ["Paediatrician", "बालरोगतज्ज्ञ", "बाल रोग विशेषज्ञ"], "t1": ["Mon–Sat · 1–2 PM", "सोम–शनि · दुपारी १–२", "सोम–शनि · दोपहर 1–2"], "n2": ["Dr. Deepa Gupta", "डॉ. दीपा गुप्ता", "डॉ. दीपा गुप्ता"], "r2": ["Homeopath", "होमिओपॅथ", "होम्योपैथ"], "t2": ["Mon–Sat · 11 AM–2 PM, 6–8 PM", "सोम–शनि · ११–२, ६–८", "सोम–शनि · 11–2, 6–8"], "n3": ["Dr. Pranav Samruthwar", "डॉ. प्रणव समृतवार", "डॉ. प्रणव समृतवार"], "r3": ["Orthopaedic surgeon", "अस्थिरोग शल्यचिकित्सक", "हड्डी रोग सर्जन"], "t3": ["Daily · on call", "दररोज · बोलावल्यावर", "रोज़ · बुलाने पर"], "n4": ["Dr. Nikhil Kale", "डॉ. निखिल काळे", "डॉ. निखिल काळे"], "r4": ["Physiotherapist", "फिजिओथेरपिस्ट", "फ़िज़ियोथेरेपिस्ट"], "t4": ["Mon–Sat · on call", "सोम–शनि · बोलावल्यावर", "सोम–शनि · बुलाने पर"], "n5": ["Dr. Manish Shrivastav", "डॉ. मनीष श्रीवास्तव", "डॉ. मनीष श्रीवास्तव"], "r5": ["General surgeon", "जनरल सर्जन", "जनरल सर्जन"], "t5": ["Daily · on call, evenings only", "दररोज · संध्याकाळी, बोलावल्यावर", "रोज़ · केवल शाम, बुलाने पर"], "n6": ["Dr. Alok Gupta", "डॉ. आलोक गुप्ता", "डॉ. आलोक गुप्ता"], "r6": ["Naturopathy and healing therapist", "निसर्गोपचार व हीलिंग थेरपिस्ट", "प्राकृतिक चिकित्सा व हीलिंग थेरेपिस्ट"], "t6": ["Mon–Sat · 11 AM–2 PM, 6–8 PM", "सोम–शनि · ११–२, ६–८", "सोम–शनि · 11–2, 6–8"], "n7": ["Dr. Mansi Patil", "डॉ. मानसी पाटील", "डॉ. मानसी पाटील"], "r7": ["Dietician and lifestyle consultant", "आहार व जीवनशैली सल्लागार", "आहार व जीवनशैली सलाहकार"], "t7": ["Daily · on call, evenings", "दररोज · संध्याकाळी, बोलावल्यावर", "रोज़ · शाम को, बुलाने पर"], "n8": ["Dr. Nandini Mehtre", "डॉ. नंदिनी मेहत्रे", "डॉ. नंदिनी मेहत्रे"], "r8": ["Ayurvedic infertility consultant", "आयुर्वेदिक वंध्यत्व सल्लागार", "आयुर्वेदिक निःसंतानता सलाहकार"], "t8": ["Daily · on call", "दररोज · बोलावल्यावर", "रोज़ · बुलाने पर"]}).map(([k, v]) => [k, v[i]]))));
 ["en","mr","hi"].forEach((l, i) => Object.assign(translations[l], Object.fromEntries(Object.entries({"sendReq": ["Send request to clinic", "क्लिनिकला विनंती पाठवा", "क्लिनिक को अनुरोध भेजें"], "sent": ["Request sent. It is not confirmed until the clinic contacts you.", "विनंती पाठवली. क्लिनिकने संपर्क करेपर्यंत भेट निश्चित नाही.", "अनुरोध भेज दिया। क्लिनिक के संपर्क करने तक अपॉइंटमेंट पक्का नहीं है।"], "sendFail": ["Could not send. Please call the clinic.", "पाठवता आले नाही. कृपया क्लिनिकला फोन करा.", "भेजा नहीं जा सका। कृपया क्लिनिक को कॉल करें।"], "sessionError": ["That session is closed. Choose another.", "ती वेळ बंद आहे. दुसरी निवडा.", "वह समय बंद है। दूसरा चुनें।"], "privacyBody": ["If you send a request, your name, phone number, date, session and service are stored in Google Firebase for authorised clinic staff. Call the clinic to have them deleted.", "विनंती पाठवल्यास तुमचे नाव, फोन, तारीख, वेळ आणि सेवा Google Firebase मध्ये साठवली जाते आणि अधिकृत कर्मचारी पाहू शकतात. ती हटवण्यासाठी क्लिनिकला फोन करा.", "अनुरोध भेजने पर आपका नाम, फ़ोन, तारीख, समय और सेवा Google Firebase में रखी जाती है और अधिकृत स्टाफ़ देख सकता है। इसे हटवाने के लिए क्लिनिक को कॉल करें।"]}).map(([k, v]) => [k, v[i]]))));
 ["en","mr","hi"].forEach((l, i) => Object.assign(translations[l], Object.fromEntries(Object.entries({"lateNote": ["Today opens late", "आज उशिरा सुरू होईल", "आज देर से खुलेगा"]}).map(([k, v]) => [k, v[i]]))));
+Object.assign(translations.en, { today:"Today", tomorrow:"Tomorrow" });Object.assign(translations.mr, { today:"आज", tomorrow:"उद्या" });Object.assign(translations.hi, { today:"आज", tomorrow:"कल" });
+["en","mr","hi"].forEach((l, i) => Object.assign(translations[l], Object.fromEntries(Object.entries({"reason": ["Reason for visit", "भेटीचे कारण", "मुलाकात का कारण"], "rNew": ["New visit", "नवीन भेट", "नई विज़िट"], "rFollow": ["Follow-up", "पाठपुरावा", "फ़ॉलो-अप"], "rReports": ["Report review", "अहवाल तपासणी", "रिपोर्ट दिखाना"], "rOther": ["Other", "इतर", "अन्य"], "reasonHint": ["Please do not write medical details.", "वैद्यकीय तपशील लिहू नका.", "बीमारी की जानकारी न लिखें।"], "refLabel": ["Your reference", "तुमचा संदर्भ क्रमांक", "आपका संदर्भ नंबर"], "checkStatus": ["Check status", "स्थिती पहा", "स्थिति देखें"]}).map(([k, v]) => [k, v[i]]))));
+const RMAP = { "New visit":"rNew", "Follow-up":"rFollow", "Report review":"rReports", "Other":"rOther" };
 let language = "en";
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
@@ -131,6 +134,7 @@ function setTheme(value) {
 let holidays = [];
 let closedSessions = [];
 let delays = [];
+let ends = [];
 function showStatus() {
   const now = new Date(Date.now() + 330 * 60000);
   const m = now.getUTCHours() * 60 + now.getUTCMinutes();
@@ -143,7 +147,13 @@ function showStatus() {
     const [hh, mm] = late.split("|")[2].split(":").map(Number);
     return hh * 60 + mm;
   };
-  const session = m >= startOf(now, "Morning") && m < 840 ? "Morning" : m >= startOf(now, "Evening") && m < 1260 ? "Evening" : "";
+  const endOf = (d, slot) => {
+    const e = ends.find((x) => x.startsWith(key(d) + "|" + slot + "|"));
+    if (!e) return slot === "Morning" ? 810 : 1260;
+    const [hh, mm] = e.split("|")[2].split(":").map(Number);
+    return hh * 60 + mm;
+  };
+  const session = m >= startOf(now, "Morning") && m < endOf(now, "Morning") ? "Morning" : m >= startOf(now, "Evening") && m < endOf(now, "Evening") ? "Evening" : "";
   const open = !shut(now) && !!session && !closed(now, session);
   const s = STATUS[language];
   let title = open ? s[0] : holidays.includes(key(now)) ? tr("holiday") : now.getUTCDay() === 0 ? s[2] : tr("closedNow");
@@ -154,8 +164,8 @@ function showStatus() {
       if (shut(next) || (i && next.getUTCDay() === 6)) continue;
       const slot = [["Morning", startOf(next, "Morning")], ["Evening", startOf(next, "Evening")]].find(([n, start]) => (i || m < start) && !closed(next, n));
       if (!slot) continue;
-      const at = String(Math.floor(slot[1] / 60) % 12 || 12) + ":" + String(slot[1] % 60).padStart(2, "0") + (slot[1] < 720 ? " AM" : " PM");
-      detail = tr("opens") + ": " + next.toLocaleDateString(language + "-IN", { weekday:"long", day:"numeric", month:"short", timeZone:"UTC" }) + ", " + at;
+      const at = String(Math.floor(slot[1] / 60) % 12 || 12) + ":" + String(slot[1] % 60).padStart(2, "0") + (language === "en" ? (slot[1] < 720 ? " AM" : " PM") : " " + (slot[1] < 720 ? (language === "mr" ? "सकाळी" : "सुबह") : (language === "mr" ? "सायंकाळी" : "शाम")));
+      detail = tr("next") + ": " + (i < 2 ? tr(i ? "tomorrow" : "today") : next.toLocaleDateString(language + "-IN", { weekday:"long", day:"numeric", month:"short", timeZone:"UTC" })) + ", " + at;
       break;
     }
   }
@@ -179,6 +189,7 @@ async function loadHolidays() {
     if (!response.ok) return;
     const fields = (await response.json()).fields || {};
     delays = (fields.delays?.arrayValue?.values || []).map((v) => v.stringValue);
+    ends = (fields.ends?.arrayValue?.values || []).map((v) => v.stringValue);
     const values = fields.dates?.arrayValue?.values || [];
     closedSessions = (fields.sessions?.arrayValue?.values || []).map((v) => v.stringValue);
     holidays = [...new Set(holidays.concat(values.map((v) => v.stringValue)))];
@@ -199,6 +210,7 @@ function setLanguage(value) {
   });
   $("#language").value = language;
   document.title = tr("pageTitle");
+  $("#doctor-photo").alt = tr("doc");
   showStatus();
   setTheme(document.documentElement.dataset.theme);
   $("#filter-status").textContent = serviceCards.filter(c => !c.hidden).length + " " + tr("filterResult");
@@ -315,7 +327,7 @@ form.addEventListener("submit", (event) => {
     return;
   }
   const sunday = new Date(values.date + "T00:00:00Z").getUTCDay() === 0;
-  const ended = values.date === clinicToday() && now >= (values.slot === "Morning" ? "14:00" : "21:00");
+  const ended = values.date === clinicToday() && now >= (values.slot === "Morning" ? "13:30" : "21:00");
   if (sunday || ended) {
     error.textContent = tr(sunday ? "sunError" : "pastError");
     form.elements.date.focus();
@@ -330,7 +342,7 @@ form.addEventListener("submit", (event) => {
     .find(key => translations.en[key] === values.service);
   const entries = [
     [tr("name"), values.name.trim()], [tr("phone"), values.phone],
-    [tr("date"), new Date(values.date).toLocaleDateString(language + "-IN", { dateStyle:"long", timeZone:"UTC" })], [tr("slot"), tr(values.slot === "Morning" ? "morningOption" : "eveningOption")],
+    [tr("date"), new Date(values.date).toLocaleDateString(language + "-IN", { dateStyle:"long", timeZone:"UTC" })], [tr("slot"), tr(values.slot === "Morning" ? "morningOption" : "eveningOption")], [tr("reason"), tr(RMAP[values.reason] || "rOther")],
     [tr("service"), serviceKey ? tr(serviceKey) : values.service]
   ];
   entries.forEach(([label, value]) => {
@@ -394,7 +406,7 @@ window.addEventListener("scroll", () => { $(".to-top").hidden = window.scrollY <
 form.addEventListener("input", () => {
   const { date, slot } = form.elements, note = $("#day-note");
   const time = new Date().toLocaleTimeString("en-GB", { timeZone:"Asia/Kolkata", hour:"2-digit", minute:"2-digit" });
-  const started = date.value === clinicToday() && slot.value && time >= (slot.value === "Morning" ? "09:00" : "17:30") && time < (slot.value === "Morning" ? "14:00" : "21:00");
+  const started = date.value === clinicToday() && slot.value && time >= (slot.value === "Morning" ? "09:00" : "17:30") && time < (slot.value === "Morning" ? "13:30" : "21:00");
   const saturday = date.value && new Date(date.value).getUTCDay() === 6;
   note.textContent = saturday ? tr("satNote") : started ? tr("startNote") : "";
 });
@@ -411,11 +423,16 @@ send.addEventListener("click", async () => {
   try {
     const { config } = await import("./firebase-config.js?v=15");
     const data = { status:"new", created:new Date().toISOString() };
-    for (const k of ["name", "phone", "date", "slot", "service"]) data[k] = form.elements[k].value.trim();
+    for (const k of ["name", "phone", "date", "slot", "service", "reason"]) data[k] = form.elements[k].value.trim();
     const fields = Object.fromEntries(Object.entries(data).map(([k, v]) => [k, { stringValue:v }]));
     const response = await fetch(`https://firestore.googleapis.com/v1/projects/${config.projectId}/databases/(default)/documents/requests?key=${config.apiKey}`, { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ fields }) });
     if (!response.ok) throw new Error();
     send.textContent = tr("sent");
+    const ref = (await response.json()).name.split("/").pop();
+    const sf = { status:{ stringValue:"new" }, date:fields.date, slot:fields.slot, created:fields.created };
+    fetch(`https://firestore.googleapis.com/v1/projects/${config.projectId}/databases/(default)/documents/status?documentId=${ref}&key=${config.apiKey}`, { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ fields:sf }) }).catch(() => {});
+    const link = Object.assign(document.createElement("a"), { href:"status.html?ref=" + ref, textContent:tr("checkStatus") + " · " + tr("refLabel") + ": " + ref.slice(0, 6).toUpperCase(), className:"text-button" });
+    send.after(link);
     const { ntfyTopic } = await import("./firebase-config.js?v=15");
     fetch("https://ntfy.sh/" + ntfyTopic, { method:"POST", body:"New appointment request" }).catch(() => {});
   } catch { send.textContent = tr("sendFail"); send.disabled = false; }

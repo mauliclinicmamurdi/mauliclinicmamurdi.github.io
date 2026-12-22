@@ -49,6 +49,7 @@ async function start() {
     const data = (await F.getDoc(holidays)).data() || {};
     const items = [...(data.dates || []), ...(data.sessions || [])].filter((d) => d >= today()).sort();
     list("delays", (data.delays || []).filter((d) => d >= today()).sort(), async (d) => { await F.setDoc(holidays, { delays:F.arrayRemove(d) }, { merge:true }); await showDates(); });
+    list("ends", (data.ends || []).filter((d) => d >= today()).sort(), async (d) => { await F.setDoc(holidays, { ends:F.arrayRemove(d) }, { merge:true }); await showDates(); });
     list("dates", items, async (d) => { await F.setDoc(holidays, { [d.includes("|") ? "sessions" : "dates"]:F.arrayRemove(d) }, { merge:true }); await showDates(); });
   }
   async function close(from, to, slot) {
@@ -60,7 +61,7 @@ async function start() {
   }
   async function late() {
     const date = $("lateDate").value, slot = $("lateSlot").value, time = $("lateTime").value;
-    const [from, to] = slot === "Morning" ? ["09:00", "14:00"] : ["17:30", "21:00"];
+    const [from, to] = slot === "Morning" ? ["09:00", "13:30"] : ["17:30", "21:00"];
     if (!date || date < today() || time <= from || time >= to) throw new Error(`Choose today or later, and a time between ${from} and ${to}.`);
     const old = ((await F.getDoc(holidays)).data()?.delays || []).filter((d) => !d.startsWith(date + "|" + slot + "|"));
     await F.setDoc(holidays, { delays:[...old, [date, slot, time].join("|")] }, { merge:true });
@@ -115,6 +116,15 @@ async function start() {
     const answer = await Notification.requestPermission();
     say(answer === "granted" ? "Alerts are on while this page is open." : "Alerts are blocked. Allow notifications in the browser's site settings.");
   });
+  async function early() {
+    const date = $("lateDate").value, slot = $("lateSlot").value, time = $("endTime").value;
+    const [from, to] = slot === "Morning" ? ["09:00", "13:30"] : ["17:30", "21:00"];
+    if (!date || date < today() || time <= from || time >= to) throw new Error(`Choose today or later, and a closing time between ${from} and ${to}.`);
+    const old = ((await F.getDoc(holidays)).data()?.ends || []).filter((d) => !d.startsWith(date + "|" + slot + "|"));
+    await F.setDoc(holidays, { ends:[...old, [date, slot, time].join("|")] }, { merge:true });
+    await showDates(); say("Saved. Patients now see the new closing time.");
+  }
+  $("early").onclick = run(early);
   let stop;
   const el = (tag, text) => Object.assign(document.createElement(tag), { textContent:text });
   function watch() {
@@ -125,6 +135,10 @@ async function start() {
       first = false;
       const rows = snap.docs.filter((d) => d.data().date >= today() && d.data().status !== "cancelled").sort((p, q) => (p.data().date + p.data().slot).localeCompare(q.data().date + q.data().slot));
       $("requests").replaceChildren(...(rows.length ? rows.map(card) : [el("li", "No upcoming requests.")]));
+      const month = today().slice(0, 7), all = snap.docs.map((d) => d.data()).filter((d) => (d.date || "").startsWith(month));
+      $("stats").textContent = `This month: ${all.length} requests · ${all.filter((d) => d.status === "confirmed").length} confirmed · ${all.filter((d) => d.status === "cancelled").length} cancelled`;
+      const todays = snap.docs.map((d) => d.data()).filter((d) => d.date === today() && d.status !== "cancelled").sort((p, q) => p.slot.localeCompare(q.slot));
+      $("today").replaceChildren(...(todays.length ? todays.map((d) => el("li", `${d.slot} · ${d.name} · ${d.status}`)) : [el("li", "No visits listed for today.")]));
       document.title = "(" + rows.filter((d) => d.data().status === "new").length + ") Mauli Clinic · Staff";
     }, (e) => say(e.message));
   }
@@ -141,9 +155,9 @@ async function start() {
     const act = (label, change) => {
       const b = el("button", label);
       b.onclick = run(async () => {
-        const next = change(), tab = window.open("", "_blank");
+        const next = change(), merged = { ...v, ...next }, tab = window.open("", "_blank");
         if (next.status === "cancelled") { li.classList.add("gone"); await new Promise((r) => setTimeout(r, 350)); }
-        try { await F.updateDoc(doc.ref, next); } catch (e) { tab?.close(); li.classList.remove("gone"); throw e; }
+        try { await F.updateDoc(doc.ref, next); await F.setDoc(F.doc(db, "status", doc.id), { status:merged.status, date:merged.date, slot:merged.slot }, { merge:true }).catch(() => {}); } catch (e) { tab?.close(); li.classList.remove("gone"); throw e; }
         const url = "https://wa.me/91" + v.phone.replace(/\D/g, "").slice(-10) + "?text=" + encodeURIComponent("Mauli Clinic: " + wording[next.status]());
         if (tab) { tab.location = url; say("Saved. WhatsApp opened: tap Send to notify the patient."); }
         else say("Saved. Allow pop-ups, then use Send status on WhatsApp.");
