@@ -61,7 +61,7 @@ async function start() {
   }
   async function late() {
     const date = $("lateDate").value, slot = $("lateSlot").value, time = $("lateTime").value;
-    const [from, to] = slot === "Morning" ? ["09:00", "13:30"] : ["17:30", "21:00"];
+    const [from, to] = slot === "Morning" ? ["09:00", "13:30"] : ["18:00", "21:30"];
     if (!date || date < today() || time <= from || time >= to) throw new Error(`Choose today or later, and a time between ${from} and ${to}.`);
     const old = ((await F.getDoc(holidays)).data()?.delays || []).filter((d) => !d.startsWith(date + "|" + slot + "|"));
     await F.setDoc(holidays, { delays:[...old, [date, slot, time].join("|")] }, { merge:true });
@@ -118,7 +118,7 @@ async function start() {
   });
   async function early() {
     const date = $("lateDate").value, slot = $("lateSlot").value, time = $("endTime").value;
-    const [from, to] = slot === "Morning" ? ["09:00", "13:30"] : ["17:30", "21:00"];
+    const [from, to] = slot === "Morning" ? ["09:00", "13:30"] : ["18:00", "21:30"];
     if (!date || date < today() || time <= from || time >= to) throw new Error(`Choose today or later, and a closing time between ${from} and ${to}.`);
     const old = ((await F.getDoc(holidays)).data()?.ends || []).filter((d) => !d.startsWith(date + "|" + slot + "|"));
     await F.setDoc(holidays, { ends:[...old, [date, slot, time].join("|")] }, { merge:true });
