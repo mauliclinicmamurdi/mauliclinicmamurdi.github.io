@@ -7,11 +7,25 @@ const full = (value) => {
   if (!/^[^@\s/]+@[^@\s/]+\.[^@\s/]+$/.test(email)) throw new Error("Enter a valid email address.");
   return email;
 };
-const run = (fn) => async () => { try { say(""); await fn(); } catch (e) { say(e.message); } };
+const HINTS = {
+  "auth/operation-not-allowed": "Google sign-in is not enabled. In Firebase: Authentication, Sign-in method, enable Google.",
+  "auth/unauthorized-domain": "Add mauliclinicmamurdi.github.io under Firebase Authentication, Settings, Authorised domains.",
+  "auth/popup-blocked": "Your browser blocked the Google window. Allow pop-ups for this site and tap again.",
+  "auth/popup-closed-by-user": "The Google window was closed before finishing.",
+  "auth/cancelled-popup-request": "Another sign-in window was already open. Close it and tap once.",
+  "auth/api-key-not-valid.-please-pass-a-valid-api-key.": "The Firebase API key in firebase-config.js is wrong.",
+  "auth/network-request-failed": "No connection to Google. Check the internet or turn off ad and tracker blockers."
+};
+const fail = (e) => {
+  const b = $("box"); b.hidden = true; void b.offsetWidth;
+  b.className = "bad"; $("boxTitle").textContent = "Something went wrong";
+  $("boxText").textContent = (e.code ? e.code + ": " : "") + (HINTS[e.code] || e.message); b.hidden = false;
+};
+const run = (fn) => async () => { try { say(""); await fn(); } catch (e) { fail(e); } };
 const today = () => new Intl.DateTimeFormat("en-CA", { timeZone:"Asia/Kolkata" }).format(new Date());
 
-if (!config.apiKey) say("Admin login is not set up yet.");
-else start().catch((e) => say(e.message));
+if (!config.apiKey) fail(new Error("Admin login is not set up yet."));
+else start().catch((e) => fail(new Error((e.message || e) + " . If this says it failed to load a module, turn off ad blockers or try Chrome.")));
 
 async function start() {
   const [{ initializeApp }, A, F] = await Promise.all(["app", "auth", "firestore"].map((n) => import(base + "firebase-" + n + ".js")));
