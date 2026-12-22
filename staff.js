@@ -1,4 +1,4 @@
-import { config, ntfyTopic } from "./firebase-config.js";
+import { config, ntfyTopic } from "./firebase-config.js?v=15";
 const base = "https://www.gstatic.com/firebasejs/10.12.2/";
 const $ = (id) => document.getElementById(id);
 const say = (text) => { $("msg").textContent = text; };

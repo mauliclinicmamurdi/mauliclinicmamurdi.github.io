@@ -173,7 +173,7 @@ async function loadHolidays() {
     showStatus();
   } catch { /* keep the regular schedule */ }
   try {
-    const { config } = await import("./firebase-config.js");
+    const { config } = await import("./firebase-config.js?v=15");
     if (!config.projectId) return;
     const response = await fetch(`https://firestore.googleapis.com/v1/projects/${config.projectId}/databases/(default)/documents/site/holidays?key=${config.apiKey}`, { cache:"no-store" });
     if (!response.ok) return;
@@ -409,14 +409,14 @@ form.addEventListener("submit", () => { send.disabled = false; send.textContent 
 send.addEventListener("click", async () => {
   send.disabled = true;
   try {
-    const { config } = await import("./firebase-config.js");
+    const { config } = await import("./firebase-config.js?v=15");
     const data = { status:"new", created:new Date().toISOString() };
     for (const k of ["name", "phone", "date", "slot", "service"]) data[k] = form.elements[k].value.trim();
     const fields = Object.fromEntries(Object.entries(data).map(([k, v]) => [k, { stringValue:v }]));
     const response = await fetch(`https://firestore.googleapis.com/v1/projects/${config.projectId}/databases/(default)/documents/requests?key=${config.apiKey}`, { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ fields }) });
     if (!response.ok) throw new Error();
     send.textContent = tr("sent");
-    const { ntfyTopic } = await import("./firebase-config.js");
+    const { ntfyTopic } = await import("./firebase-config.js?v=15");
     fetch("https://ntfy.sh/" + ntfyTopic, { method:"POST", body:"New appointment request" }).catch(() => {});
   } catch { send.textContent = tr("sendFail"); send.disabled = false; }
 });
