@@ -1,4 +1,4 @@
-import { config } from "./firebase-config.js";
+import { config, ntfyTopic } from "./firebase-config.js";
 const base = "https://www.gstatic.com/firebasejs/10.12.2/";
 const $ = (id) => document.getElementById(id);
 const say = (text) => { $("msg").textContent = text; };
@@ -81,11 +81,38 @@ async function start() {
     }
     button.disabled = false;
   }
+  let first = true, reg;
+  navigator.serviceWorker?.register("sw.js").then((r) => { reg = r; }).catch(() => {});
+  function ping(v) {
+    try {
+      const ctx = new AudioContext(), o = ctx.createOscillator();
+      o.connect(ctx.destination); o.frequency.value = 880; o.start(); o.stop(ctx.currentTime + 0.25);
+    } catch { /* sound is optional */ }
+    const text = `${v.name} · ${v.date} · ${v.slot} · ${v.service}`;
+    box(true, "New appointment request", text);
+    if (Notification.permission === "granted") {
+      if (reg) reg.showNotification("New appointment request", { body:text, icon:"mark.svg" });
+      else new Notification("New appointment request", { body:text });
+    }
+  }
+  $("alerts").onclick = run(async () => {
+    if (!("Notification" in window)) throw new Error("This browser does not support alerts.");
+    const answer = await Notification.requestPermission();
+    say(answer === "granted" ? "Alerts are on while this page is open." : "Alerts are blocked. Allow notifications in the browser's site settings.");
+  });
+  {
+    const box2 = $("ntfy"), link = document.createElement("a");
+    link.href = "https://ntfy.sh/" + ntfyTopic; link.target = "_blank"; link.rel = "noopener"; link.textContent = link.href;
+    box2.append("Alerts when the site is closed: install the free ntfy app, tap + and subscribe to the topic ", Object.assign(document.createElement("strong"), { textContent:ntfyTopic }), " (server ntfy.sh). Or open: ", link);
+  }
   let stop;
   const el = (tag, text) => Object.assign(document.createElement(tag), { textContent:text });
   function watch() {
     stop?.();
+    first = true;
     stop = F.onSnapshot(F.collection(db, "requests"), (snap) => {
+      if (!first) snap.docChanges().filter((c) => c.type === "added" && c.doc.data().status === "new").forEach((c) => ping(c.doc.data()));
+      first = false;
       const rows = snap.docs.filter((d) => d.data().date >= today()).sort((p, q) => (p.data().date + p.data().slot).localeCompare(q.data().date + q.data().slot));
       $("requests").replaceChildren(...(rows.length ? rows.map(card) : [el("li", "No upcoming requests.")]));
       document.title = "(" + rows.filter((d) => d.data().status === "new").length + ") Mauli Clinic · Staff";
@@ -95,15 +122,32 @@ async function start() {
     const v = doc.data(), li = el("li", ""), date = el("input", ""), slot = el("select", "");
     date.type = "date"; date.min = today(); date.value = v.date;
     slot.append(el("option", "Morning"), el("option", "Evening")); slot.value = v.slot;
-    const act = (label, change) => { const b = el("button", label); b.onclick = run(() => F.updateDoc(doc.ref, change())); return b; };
-    const text = `Mauli Clinic: your visit request for ${v.date} (${v.slot}) is ${v.status}.`;
+    const say2 = (d, s) => new Date(d).toLocaleDateString("en-IN", { dateStyle:"long", timeZone:"UTC" }) + ", " + s.toLowerCase();
+    const wording = {
+      confirmed: () => `Your appointment for ${say2(v.date, v.slot)} has been accepted.`,
+      postponed: () => `Your appointment has been moved to ${say2(date.value, slot.value)}.`,
+      cancelled: () => `Your appointment for ${say2(v.date, v.slot)} has been cancelled. Please call to book another time.`
+    };
+    const act = (label, change) => {
+      const b = el("button", label);
+      b.onclick = run(async () => {
+        const next = change(), tab = window.open("", "_blank");
+        try { await F.updateDoc(doc.ref, next); } catch (e) { tab?.close(); throw e; }
+        const url = "https://wa.me/91" + v.phone.replace(/\D/g, "").slice(-10) + "?text=" + encodeURIComponent("Mauli Clinic: " + wording[next.status]());
+        if (tab) { tab.location = url; say("Saved. WhatsApp opened: tap Send to notify the patient."); }
+        else say("Saved. Allow pop-ups, then use Send status on WhatsApp.");
+      });
+      return b;
+    };
+    const text = "Mauli Clinic: " + (wording[v.status] ? wording[v.status]() : `your visit request for ${v.date} (${v.slot}) is ${v.status}.`);
     const call = el("a", "Call " + v.phone), wa = el("a", "Send status on WhatsApp");
     call.href = "tel:" + v.phone;
     wa.href = "https://wa.me/91" + v.phone.replace(/\D/g, "").slice(-10) + "?text=" + encodeURIComponent(text);
     wa.target = "_blank"; wa.rel = "noopener";
     const buttons = el("div", "");
     buttons.append(act("Confirm", () => ({ status:"confirmed" })), act("Postpone to date above", () => ({ status:"postponed", date:date.value, slot:slot.value })), act("Cancel", () => ({ status:"cancelled" })));
-    li.append(el("strong", `${v.name} · ${v.status.toUpperCase()}`), el("span", `${v.date} · ${v.slot} · ${v.service}`), call, date, slot, buttons);
+    const row = el("div", ""); row.className = "row"; row.append(date, slot); buttons.className = "row";
+    li.append(el("strong", `${v.name} · ${v.status.toUpperCase()}`), el("span", `${v.date} · ${v.slot} · ${v.service}`), call, row, buttons);
     if (v.status !== "new") li.append(wa);
     return li;
   }

@@ -416,5 +416,7 @@ send.addEventListener("click", async () => {
     const response = await fetch(`https://firestore.googleapis.com/v1/projects/${config.projectId}/databases/(default)/documents/requests?key=${config.apiKey}`, { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ fields }) });
     if (!response.ok) throw new Error();
     send.textContent = tr("sent");
+    const { ntfyTopic } = await import("./firebase-config.js");
+    fetch("https://ntfy.sh/" + ntfyTopic, { method:"POST", body:"New appointment request" }).catch(() => {});
   } catch { send.textContent = tr("sendFail"); send.disabled = false; }
 });
